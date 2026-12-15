@@ -75,8 +75,9 @@ h1, h2, h3, h4, h5, .stMarkdown p, .stMarkdown li, .stCaption, [data-testid="stW
         font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased;
         font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }}
 
-.block-container {{ padding-top: 3.2rem; padding-bottom: 2rem; padding-left: 2rem; padding-right: 2rem; max-width: 100%; }}
+.block-container {{ padding-top: .9rem; padding-bottom: 2rem; padding-left: 2rem; padding-right: 2rem; max-width: 100%; }}
 [data-testid="stHeader"] {{ background: transparent; height: 2.75rem; }}
+[data-testid="stHeaderActionElements"] {{ display: none !important; }}
 [data-testid="stMainBlockContainer"] {{ max-width: 100%; }}
 h1, h2, h3, h4 {{ color: {NAVY}; }}
 [data-testid="stSidebar"] {{ background: #FFFFFF; border-right: 1px solid {LINE}; }}
