@@ -106,6 +106,11 @@ h1, h2, h3, h4 {{ color: {NAVY}; }}
 .card-title .ic .msr {{ font-size: 20px; }}
 .card-sub {{ color: {MUTED}; font-size: .88rem; margin: 0 0 .6rem 0; font-family: {FONT}; }}
 
+/* ---------- Logo sidebar ---------- */
+[data-testid="stSidebarLogo"], [data-testid="stLogo"] {{ height: 3rem !important; max-width: 16rem !important;
+  width: auto !important; }}
+[data-testid="stSidebarHeader"] {{ padding-top: 1.1rem; padding-bottom: .6rem; }}
+
 /* ---------- KPI ---------- */
 .kpi {{ background: #fff; border-radius: 16px; padding: 1rem 1.1rem; display: flex; gap: .9rem; align-items: center;
         border: 1px solid {LINE}; box-shadow: 0 4px 18px rgba(15,42,74,.06); min-height: 96px; box-sizing: border-box; }}
