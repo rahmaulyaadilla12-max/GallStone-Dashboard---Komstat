@@ -260,10 +260,11 @@ def note(text):
 
 
 def style_fig(fig, height=360, legend=True, title=None):
-    fig.update_layout(height=height, margin=dict(l=6, r=6, t=46 if (title or legend) else 12, b=6),
+    fig.update_layout(height=height, margin=dict(l=6, r=6, t=(72 if (title and legend) else 46 if (title or legend) else 12), b=6),
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="#FFFFFF",
                       font=dict(family=FONT, color=NAVY, size=12),
-                      title=dict(text=title, x=0, xanchor="left", font=dict(size=15, color=NAVY)) if title else None,
+                      title=dict(text=title, x=0, xanchor="left", y=1, yref="container", yanchor="top",
+                                 pad=dict(t=8), font=dict(size=15, color=NAVY)) if title else None,
                       showlegend=legend, hoverlabel=dict(font_family=FONT, bgcolor="#fff"),
                       legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1, font=dict(size=11)))
     fig.update_xaxes(showgrid=True, gridcolor="#EEF3FA", zeroline=False, linecolor=LINE)
@@ -646,12 +647,18 @@ def prep_result():
                                            textinfo="value", textfont_size=15))
                     fig.update_layout(annotations=[dict(text=f"<b>{len(rr)}</b><br>baris", showarrow=False,
                                                         font=dict(size=18, color=NAVY))])
-                    show(style_fig(fig, 300, title="Alasan baris dibuang"))
+                    fig = style_fig(fig, 320, title="Alasan baris dibuang")
+                    fig.update_layout(legend=dict(orientation="h", yanchor="top", y=-0.02, xanchor="center", x=.5),
+                                      margin=dict(t=40, b=40))
+                    show(fig)
                 with c2:
                     if len(rep.get("identity", [])):
                         st.markdown("**Selisih rumus pada baris yang dibuang**")
-                        st.dataframe(rep["identity"].style.format(precision=2)
-                                     .background_gradient(cmap="Reds", vmin=0, vmax=10), width="stretch", height=250)
+                        idt = rep["identity"]
+                        diff_cols = [c for c in idt.columns if c != "Baris Excel"]
+                        st.dataframe(idt.style.format(precision=2, subset=diff_cols)
+                                     .background_gradient(cmap="Reds", vmin=0, vmax=10, subset=diff_cols),
+                                     width="stretch", height=250, hide_index=True)
                     if len(rep.get("implausible", [])):
                         st.markdown("**Nilai yang mustahil**")
                         st.dataframe(rep["implausible"], width="stretch", hide_index=True)
