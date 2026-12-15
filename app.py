@@ -116,6 +116,20 @@ h1, h2, h3, h4 {{ color: {NAVY}; }}
 .kpi .val {{ color: {NAVY}; font-size: 1.65rem; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }}
 .kpi .sub {{ color: {MUTED}; font-size: .78rem; }}
 .kpi .sub b {{ color: var(--c); }}
+.kpi > div:last-child {{ min-width: 0; }}
+.kpi .lbl {{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+[data-testid="stColumn"] .kpi {{ height: 100%; }}
+@media (max-width: 1700px) {{
+  .kpi {{ padding: .85rem .9rem; gap: .65rem; }}
+  .kpi .ic {{ width: 40px; height: 40px; border-radius: 12px; }}
+  .kpi .ic .msr {{ font-size: 22px; }}
+  .kpi .val {{ font-size: 1.4rem; }}
+  .kpi .lbl {{ font-size: .78rem; }}
+  .kpi .sub {{ font-size: .72rem; }}
+}}
+@media (max-width: 1250px) {{
+  .kpi .ic {{ display: none; }}
+}}
 
 /* ---------- Chip variabel ---------- */
 .chips {{ display: flex; flex-wrap: wrap; gap: .4rem; }}
@@ -530,9 +544,8 @@ def page_data():
 
     with left:
         with card("Sumber data", None, "database", BLUE):
-            src = st.segmented_control("Sumber data", ["Dataset bawaan", "Unggah file"],
-                                       default=["Dataset bawaan", "Unggah file"][ss.src_mode],
-                                       label_visibility="collapsed") or "Dataset bawaan"
+            src = st.radio("Sumber data", ["Dataset bawaan", "Unggah file"], index=ss.src_mode,
+                           horizontal=True, label_visibility="collapsed")
             ss.src_mode = 0 if src == "Dataset bawaan" else 1
             raw = name = None
             if ss.src_mode == 1:
