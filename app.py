@@ -721,14 +721,23 @@ def page_eda():
             c1, c2 = st.columns([1, 3], gap="large")
             with c1:
                 var = st.selectbox("Variabel", X.columns, index=X.columns.get_loc(numv[0]))
-                kind = st.segmented_control("Bentuk grafik", ["Histogram", "Box", "Violin"],
-                                            default="Histogram") or "Histogram"
+                is_bin = X[var].nunique() <= 2
+                if is_bin:
+                    kind = st.radio("Bentuk grafik", ["Proporsi (%)", "Jumlah pasien"], horizontal=True,
+                                    key="eda_kind_bin")
+                    st.caption("Variabel biner (0/1): box dan violin tidak bermakna, jadi yang ditampilkan "
+                               "proporsi atau jumlah pasien per kategori.")
+                else:
+                    kind = st.radio("Bentuk grafik", ["Histogram", "Box", "Violin"], horizontal=True,
+                                    key="eda_kind_num")
                 r = uni.loc[var]
-                st.markdown(kpi_html("favorite", f"Rata-rata {lab0}", f"{r['Rata-rata (0)']:.3g}", "", TEAL),
-                            unsafe_allow_html=True)
+                if is_bin:
+                    v0, v1, lb = f"{r['Rata-rata (0)']:.0%}", f"{r['Rata-rata (1)']:.0%}", f"{var} = 1 pada"
+                else:
+                    v0, v1, lb = f"{r['Rata-rata (0)']:.3g}", f"{r['Rata-rata (1)']:.3g}", "Rata-rata"
+                st.markdown(kpi_html("favorite", f"{lb} {lab0}", v0, "", TEAL), unsafe_allow_html=True)
                 st.write("")
-                st.markdown(kpi_html("vital_signs", f"Rata-rata {lab1}", f"{r['Rata-rata (1)']:.3g}", "", ROSE),
-                            unsafe_allow_html=True)
+                st.markdown(kpi_html("vital_signs", f"{lb} {lab1}", v1, "", ROSE), unsafe_allow_html=True)
                 st.write("")
                 ok = r["p-value"] < .05
                 st.markdown(f'<span class="verdict" style="background:{tint(ROSE if ok else SLATE)};'
@@ -736,12 +745,19 @@ def page_eda():
                             f'{"berbeda nyata" if ok else "tidak berbeda nyata"}</span>', unsafe_allow_html=True)
             with c2:
                 order = {"Kelas": [lab0, lab1]}
-                if X[var].nunique() <= 2:
-                    ct = pd.crosstab(dl[var], dl["Kelas"], normalize="index").reindex(columns=[lab0, lab1])
-                    fig = go.Figure([go.Bar(x=[f"{var} = {i}" for i in ct.index], y=ct[c], name=c, marker_color=col)
+                if is_bin:
+                    pct = kind == "Proporsi (%)"
+                    ct = pd.crosstab(dl[var], dl["Kelas"], normalize="index" if pct else False) \
+                        .reindex(columns=[lab0, lab1])
+                    xs = [f"{var} = {int(i) if float(i).is_integer() else i}" for i in ct.index]
+                    fig = go.Figure([go.Bar(x=xs, y=ct[c], name=c, marker_color=col,
+                                            text=[f"{v:.0%}" if pct else f"{v:.0f}" for v in ct[c]],
+                                            textposition="inside")
                                      for c, col in zip(ct.columns, CLASS_COLOR)])
-                    fig.update_layout(barmode="stack", yaxis_tickformat=".0%")
-                    ttl = f"Proporsi kelas menurut {var}"
+                    fig.update_layout(barmode="stack" if pct else "group",
+                                      yaxis_tickformat=".0%" if pct else None)
+                    fig.update_yaxes(title_text="Proporsi" if pct else "Jumlah pasien")
+                    ttl = f"{'Proporsi' if pct else 'Jumlah'} kelas menurut {var}"
                 elif kind == "Histogram":
                     fig = px.histogram(dl, x=var, color="Kelas", barmode="overlay", opacity=.72, nbins=30,
                                        color_discrete_sequence=CLASS_COLOR, category_orders=order)
