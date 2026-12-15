@@ -106,6 +106,29 @@ h1, h2, h3, h4 {{ color: {NAVY}; }}
 .card-title .ic .msr {{ font-size: 20px; }}
 .card-sub {{ color: {MUTED}; font-size: .88rem; margin: 0 0 .6rem 0; font-family: {FONT}; }}
 
+/* ---------- Latar sidebar ---------- */
+[data-testid="stSidebar"] > div:first-child {{
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='90' viewBox='0 0 300 90'><path d='M0 55 H70 L82 55 L90 30 L100 78 L110 18 L120 62 L128 55 H185 L193 47 L201 55 H300' fill='none' stroke='%2314B8A6' stroke-opacity='.35' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='110' cy='18' r='3' fill='%231E6FE8' fill-opacity='.35'/></svg>") no-repeat center bottom 18px / 100% auto,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g stroke='%230F2A4A' stroke-opacity='.07' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(14 12)'><path d='M4 2 v12 a10 10 0 0 0 20 0 V2'/><path d='M14 24 v10 a9 9 0 0 0 18 0 v-6'/><circle cx='32' cy='24' r='4'/><path d='M1 2 h6 M21 2 h6'/></g><g stroke='%230F2A4A' stroke-opacity='.07' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(98 10)'><path d='M22 4 c-4 0 -6 4 -6 8 v2 c-9 4 -14 14 -12 24 c2 9 10 14 18 12 c9 -2 13 -11 11 -20 c-1 -6 -5 -11 -10 -14 v-4 c0 -3 2 -5 5 -5'/><circle cx='17' cy='35' r='3'/><circle cx='25' cy='38' r='2.2'/></g><g stroke='%230F2A4A' stroke-opacity='.07' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(20 98)'><circle cx='6' cy='20' r='5'/><circle cx='30' cy='8' r='5'/><circle cx='34' cy='34' r='5'/><circle cx='52' cy='22' r='4'/><path d='M11 18 L25 10 M33 13 L34 29 M39 32 L48 24 M35 9 L48 19'/></g><g stroke='%230F2A4A' stroke-opacity='.07' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(110 104)'><path d='M12 0 v24 M0 12 h24'/></g><g stroke='%230F2A4A' stroke-opacity='.07' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(64 62)'><path d='M0 18 h10 l4 -10 l5 20 l4 -14 l3 4 h10'/></g><circle cx='80' cy='140' r='2' fill='%2314B8A6' fill-opacity='.18'/><circle cx='148' cy='70' r='2' fill='%231E6FE8' fill-opacity='.16'/></svg>") repeat 0 0 / 160px 160px,
+    radial-gradient(120% 60% at 0% 0%, rgba(30,111,232,.10) 0%, rgba(30,111,232,0) 60%),
+    radial-gradient(120% 55% at 100% 100%, rgba(20,184,166,.13) 0%, rgba(20,184,166,0) 65%),
+    linear-gradient(180deg, #F7FAFF 0%, #EEF6FB 55%, #E9F7F5 100%) !important;
+}}
+[data-testid="stSidebar"] {{ border-right: 1px solid #E1EAF5; }}
+/* ---------- Kartu langkah analisis ---------- */
+.steps {{ background:#fff; border:1px solid {LINE}; border-radius:14px; padding:.8rem .85rem .6rem; margin-top:.8rem; }}
+.steps .ttl {{ font-size:.72rem; font-weight:700; color:{MUTED}; letter-spacing:.02em; margin-bottom:.45rem; }}
+.steps .st {{ display:flex; gap:.6rem; align-items:flex-start; position:relative; padding-bottom:.55rem; }}
+.steps .st:not(:last-child)::after {{ content:""; position:absolute; left:11px; top:24px; bottom:2px; width:2px; background:{LINE}; }}
+.steps .st.done:not(:last-child)::after {{ background:{tint(TEAL, .55)}; }}
+.steps .no {{ flex:0 0 24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:.72rem; font-weight:700; background:{BG}; color:{MUTED}; border:1.5px solid {LINE}; z-index:1; }}
+.steps .st.done .no {{ background:{tint(TEAL, .15)}; color:{TEAL}; border-color:{tint(TEAL, .5)}; }}
+.steps .st.now .no {{ background:{BLUE}; color:#fff; border-color:{BLUE}; box-shadow:0 0 0 4px {tint(BLUE, .15)}; }}
+.steps .nm {{ font-size:.82rem; color:{NAVY}; line-height:1.2; padding-top:3px; }}
+.steps .st.now .nm {{ font-weight:700; color:{BLUE}; }}
+.steps .ds {{ font-size:.7rem; color:{MUTED}; line-height:1.25; margin-top:1px; }}
 /* ---------- Logo sidebar ---------- */
 [data-testid="stSidebarLogo"], [data-testid="stLogo"] {{ height: 3rem !important; max-width: 16rem !important;
   width: auto !important; }}
@@ -1460,5 +1483,25 @@ with st.sidebar:
         f'{ss.raw_name}</div><div class="sub">{len(d0)} pasien · {d0.shape[1] - 1} prediktor · '
         f'{n_pos / len(d0):.0%} {class_labels()[1].lower()}</div><div class="sub">{len(model_runs())} hasil seleksi '
         f'tersimpan</div></div></div>', unsafe_allow_html=True)
+
+    _STEPS = [
+        ("data", "Data", "Cek data dan bagi latih/uji"),
+        ("eda", "Eksplorasi", "Sebaran dan korelasi"),
+        ("select", "Seleksi", "Jalankan GA, SA, GA-SA"),
+        ("compare", "Perbandingan", "Pilih model terbaik"),
+        ("param", "Parameter", "Stabilitas dan sensitivitas"),
+        ("predict", "Kalkulator", "Prediksi pasien baru"),
+    ]
+    _cur = next((k for k, pg in PAGES.items() if pg.url_path == nav.url_path), "home")
+    _ci = next((i for i, (k, *_) in enumerate(_STEPS) if k == _cur), -1)
+    _rows = []
+    for i, (k, nm, ds) in enumerate(_STEPS):
+        cls = "now" if i == _ci else ("done" if i < _ci else "")
+        _rows.append(f'<div class="st {cls}"><div class="no">{i + 1}</div>'
+                     f'<div><div class="nm">{nm}</div>'
+                     + (f'<div class="ds">{ds}</div>' if i == _ci or _ci < 0 else '') + '</div></div>')
+    _ttl = "Langkah analisis" if _ci >= 0 else "Langkah analisis · mulai dari 1"
+    st.markdown(f'<div class="steps"><div class="ttl">{_ttl}</div>{"".join(_rows)}</div>',
+                unsafe_allow_html=True)
 
 nav.run()
