@@ -15,6 +15,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 from sklearn.linear_model import LogisticRegression
+import sklearn
+
+_SK_VER = tuple(int(x) for x in sklearn.__version__.split(".")[:2])
 from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score, precision_score,
                              recall_score, roc_auc_score, roc_curve)
 from sklearn.model_selection import StratifiedKFold, cross_validate, train_test_split
@@ -290,6 +293,10 @@ SEED_DEFAULT = 42
 
 
 def make_lr(max_iter=5000):
+    """Regresi logistik tanpa regularisasi (penalty=None di notebook).
+    scikit-learn >= 1.8 menulisnya sebagai C=np.inf; hasilnya identik."""
+    if _SK_VER >= (1, 8):
+        return LogisticRegression(C=np.inf, solver="lbfgs", max_iter=max_iter)
     return LogisticRegression(penalty=None, solver="lbfgs", max_iter=max_iter)
 
 
